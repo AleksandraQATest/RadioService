@@ -310,4 +310,275 @@ public class RadioTest {
 
         Assertions.assertEquals(expected, actual);
     }
+
+    @Test
+    public void shouldNotSetStationBelowMinWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(5);
+
+        radio.setCurrentStation(-1);
+
+        int expected = 5;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSetStationZeroWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(5);
+
+        radio.setCurrentStation(0);
+
+        int expected = 0;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSetStationOneWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(5);
+
+        radio.setCurrentStation(1);
+
+        int expected = 1;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSetStationFifteenWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(5);
+
+        radio.setCurrentStation(15);
+
+        int expected = 15;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSetStationTwentyEightWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(5);
+
+        radio.setCurrentStation(28);
+
+        int expected = 28;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSetStationTwentyNineWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(5);
+
+        radio.setCurrentStation(29);
+
+        int expected = 29;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldNotSetStationAboveMaxWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(5);
+
+        radio.setCurrentStation(30);
+
+        int expected = 5;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldNotSetInvalidStationWithFiveStations() {
+        Radio radio = new Radio(5);
+        radio.setCurrentStation(2);
+
+        radio.setCurrentStation(5);
+
+        int expected = 2;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldNotSetInvalidStationWithOneStation() {
+        Radio radio = new Radio(1);
+
+        radio.setCurrentStation(1);
+
+        int expected = 0;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSwitchNextFromZeroWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(0);
+
+        radio.next();
+
+        int expected = 1;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSwitchNextFromFifteenWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(15);
+
+        radio.next();
+
+        int expected = 16;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSwitchNextFromTwentyEightWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(28);
+
+        radio.next();
+
+        int expected = 29;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSwitchNextFromTwentyNineWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(29);
+
+        radio.next();
+
+        int expected = 0;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSwitchNextFromMaxWithFiveStations() {
+        Radio radio = new Radio(5);
+        radio.setCurrentStation(4);
+
+        radio.next();
+
+        int expected = 0;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSwitchNextWithOneStation() {
+        Radio radio = new Radio(1);
+
+        radio.next();
+
+        int expected = 0;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSwitchPrevFromTwentyNineWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(29);
+
+        radio.prev();
+
+        int expected = 28;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSwitchPrevFromFifteenWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(15);
+
+        radio.prev();
+
+        int expected = 14;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSwitchPrevFromOneWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(1);
+
+        radio.prev();
+
+        int expected = 0;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSwitchPrevFromZeroWithCustomCount() {
+        Radio radio = new Radio(30);
+        radio.setCurrentStation(0);
+
+        radio.prev();
+
+        int expected = 29;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSwitchPrevFromZeroWithFiveStations() {
+        Radio radio = new Radio(5);
+        radio.setCurrentStation(0);
+
+        radio.prev();
+
+        int expected = 4;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSwitchPrevWithOneStation() {
+        Radio radio = new Radio(1);
+
+        radio.prev();
+
+        int expected = 0;
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
 }
